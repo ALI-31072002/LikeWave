@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="ISO-8859-1">
+		<title>Home page</title>
+		<link rel="stylesheet" type="text/css" th:href="@{/home.css}">
+		<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	</head>
+	<body>
+	 <nav>
+	 		<h2>LIKEWAVE</h2>
+	 		<a href="/goHome"><button>Home <i class='bx bx-home-heart'></i></button></a>
+	        <a href="/openCreatePost"><button>Create post <i class='bx bxs-image-add'></i></button></a>
+	        <a href="/openMyProfile"><button>My profile <i class='bx bxs-user-circle' ></i></button></a>
+	        <div class="dropdown">
+	  			<button class="dropbtn"><span th:text="${session.username}"></span></button>
+	  				<div class="dropdown-content">
+	   					<a href="/logout">LOGOUT</a>
+	  				</div>
+			</div>
+	   </nav>
+	<div>
+	<span th:each="post:${allPosts}">
+		<div class="container">
+	    	<div class="profile">
+	        	<div class="profile-header">
+	            	<div class="profile-pic">
+	             		<a th:href="@{'/visitProfile?profileName=' + ${post.user.username}}">
+	                     <img th:if="${post.user.photoBase64}" 
+	                     th:src="'data:image/jpeg;base64,' + ${post.user.photoBase64}" 
+	                     alt="User Photo" />
+	              
+	            	</div>
+	            	<span class="username" th:text="${post.user.username}">Username</span>
+	            	</a>
+	        	</div>
+	    	</div>
+		<hr>
+	    <div class="post">
+	        <img th:if="${post.photoBase64}" th:src="'data:image/jpeg;base64,' + ${post.photoBase64}" alt="Profile photo" />
+	
+	        <p class="post-caption"><strong>Post caption:</strong> <span th:text="${post.caption}">This is a sample caption</span></p>
+	        <p class="likes"><strong>Likes:</strong> <span th:text="${post.likes}">100</span></p>
+	
+	        <form action="/likePost" method="post" class="like-post">
+	            <input type="hidden" name="id" th:value="${post.id}">
+	            <input type="submit" value="LIKE POST" class="like-btn">
+	        </form>
+	
+	        <form action="/addComment" method="post" class="comment-form">
+	            <input type="hidden" name="id" th:value="${post.id}">
+	            <textarea name="comment" placeholder="Add a comment..." required></textarea>
+	            <input type="submit" value="Comment" class="comment-btn">
+	        </form>
+	
+	        <div class="comments-section">
+	            <h4>Comments:</h4>
+	            <ul>
+	                <li th:each="comment : ${post.comments}">
+	                    <span th:text="${comment}"></span>
+	                </li>
+	            </ul>
+	        </div>
+	        <hr />
+	    </div>
+	</div>
+	
+	</body>
+</html>
